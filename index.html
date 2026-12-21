@@ -118,6 +118,8 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 .seg{display:flex;background:var(--ground);border-radius:12px;padding:3px}
 .seg button{min-height:40px;padding:0 12px;border-radius:9px;font-weight:700;font-size:14px}
 .seg button.on{background:var(--ink);color:#fff}
+.seg button,.reps{white-space:nowrap}
+.set-row label{flex:1;min-width:0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--green);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:30;font-size:14px}
 .ln{fill:none;stroke:#16161A;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
 .lf{fill:none;stroke:#A8A398;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
@@ -138,12 +140,8 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 <body>
 <div id="app"></div>
 <div id="layer"></div>
+<script src="data.js"></script>
 <script>
-const FIG = {"bulgaro": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"203\" y1=\"136\" x2=\"193\" y2=\"182\"></line><line class=\"leg\" x1=\"262\" y1=\"136\" x2=\"272\" y2=\"182\"></line><rect class=\"eq\" x=\"185\" y=\"121\" width=\"95\" height=\"15\" rx=\"7\"></rect><polyline class=\"lf\" points=\"140,118 165,160 208,122\"></polyline><polyline class=\"ln\" points=\"140,118 100,135 96,180\"></polyline><polyline class=\"ln\" points=\"140,118 138,60\"></polyline><circle class=\"hd\" cx=\"138\" cy=\"38\" r=\"15\"></circle><polyline class=\"ln\" points=\"138,64 132,95 130,120\"></polyline><line class=\"bar\" x1=\"130\" y1=\"118\" x2=\"130\" y2=\"158\"></line><rect class=\"pl\" x=\"117\" y=\"114\" width=\"26\" height=\"9\" rx=\"3\"></rect><rect class=\"pl\" x=\"117\" y=\"153\" width=\"26\" height=\"9\" rx=\"3\"></rect><rect class=\"ac\" x=\"127\" y=\"132\" width=\"6\" height=\"12\" rx=\"2\"></rect>", "supino": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"73\" y1=\"134\" x2=\"63\" y2=\"182\"></line><line class=\"leg\" x1=\"217\" y1=\"134\" x2=\"227\" y2=\"182\"></line><rect class=\"eq\" x=\"55\" y=\"119\" width=\"180\" height=\"15\" rx=\"7\"></rect><polyline class=\"lf\" points=\"178,112 222,104 232,180\"></polyline><polyline class=\"ln\" points=\"98,112 178,112\"></polyline><circle class=\"hd\" cx=\"74\" cy=\"106\" r=\"15\"></circle><polyline class=\"ln\" points=\"178,112 214,110 222,180\"></polyline><polyline class=\"ln\" points=\"102,110 100,56\"></polyline><line class=\"gh\" x1=\"100\" y1=\"100\" x2=\"100\" y2=\"66\"></line><circle class=\"pl\" cx=\"100\" cy=\"48\" r=\"22\"></circle><circle class=\"ac\" cx=\"100\" cy=\"48\" r=\"7.0\"></circle>", "stiff": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><polyline class=\"lf\" points=\"158,100 150,140 152,180\"></polyline><polyline class=\"ln\" points=\"158,100 162,140 160,180\"></polyline><polyline class=\"ln\" points=\"158,100 96,88\"></polyline><circle class=\"hd\" cx=\"76\" cy=\"82\" r=\"15\"></circle><polyline class=\"ln\" points=\"100,92 98,150\"></polyline><circle class=\"pl\" cx=\"98\" cy=\"152\" r=\"21\"></circle><circle class=\"ac\" cx=\"98\" cy=\"152\" r=\"6.7\"></circle><path class=\"gh\" d=\"M150 40 Q 120 50 104 74\"></path>", "desenvolvimento": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><rect class=\"eq\" x=\"186\" y=\"44\" width=\"13\" height=\"92\" rx=\"6\"></rect><line class=\"leg\" x1=\"128\" y1=\"142\" x2=\"118\" y2=\"182\"></line><line class=\"leg\" x1=\"182\" y1=\"142\" x2=\"192\" y2=\"182\"></line><rect class=\"eq\" x=\"110\" y=\"127\" width=\"90\" height=\"15\" rx=\"7\"></rect><polyline class=\"ln\" points=\"168,124 120,124 116,180\"></polyline><polyline class=\"ln\" points=\"168,124 170,66\"></polyline><circle class=\"hd\" cx=\"170\" cy=\"46\" r=\"15\"></circle><polyline class=\"ln\" points=\"170,70 152,62 150,28\"></polyline><line class=\"bar\" x1=\"130\" y1=\"22\" x2=\"170\" y2=\"22\"></line><rect class=\"pl\" x=\"126\" y=\"9\" width=\"9\" height=\"26\" rx=\"3\"></rect><rect class=\"pl\" x=\"165\" y=\"9\" width=\"9\" height=\"26\" rx=\"3\"></rect><rect class=\"ac\" x=\"144\" y=\"19\" width=\"12\" height=\"6\" rx=\"2\"></rect><line class=\"gh\" x1=\"128\" y1=\"70\" x2=\"134\" y2=\"42\"></line>", "extensao": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"138\" y1=\"132\" x2=\"128\" y2=\"182\"></line><line class=\"leg\" x1=\"222\" y1=\"132\" x2=\"232\" y2=\"182\"></line><rect class=\"eq\" x=\"120\" y=\"117\" width=\"120\" height=\"15\" rx=\"7\"></rect><line class=\"leg\" x1=\"132\" y1=\"128\" x2=\"122\" y2=\"150\"></line><circle class=\"eq\" cx=\"64\" cy=\"120\" r=\"12\"></circle><polyline class=\"ln\" points=\"188,114 198,58\"></polyline><circle class=\"hd\" cx=\"200\" cy=\"36\" r=\"15\"></circle><polyline class=\"ln\" points=\"198,64 210,92 222,116\"></polyline><polyline class=\"ln\" points=\"188,114 128,114 66,104\"></polyline><line class=\"gh\" x1=\"128\" y1=\"122\" x2=\"122\" y2=\"172\"></line>", "abdominal": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"90\" y1=\"152\" x2=\"84\" y2=\"182\"></line><line class=\"leg\" x1=\"215\" y1=\"112\" x2=\"225\" y2=\"182\"></line><polygon class=\"eq\" points=\"62,148 236,98 240,112 66,162\"></polygon><circle class=\"eq\" cx=\"252\" cy=\"118\" r=\"11\"></circle><polyline class=\"ln\" points=\"176,118 214,84 250,104\"></polyline><polyline class=\"ln\" points=\"176,118 122,84\"></polyline><circle class=\"hd\" cx=\"106\" cy=\"70\" r=\"15\"></circle><polyline class=\"ln\" points=\"126,86 110,94 96,80\"></polyline><path class=\"gh\" d=\"M98 132 Q 92 108 102 92\"></path>", "remada": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"98\" y1=\"132\" x2=\"88\" y2=\"182\"></line><line class=\"leg\" x1=\"237\" y1=\"132\" x2=\"247\" y2=\"182\"></line><rect class=\"eq\" x=\"80\" y=\"117\" width=\"175\" height=\"15\" rx=\"7\"></rect><polyline class=\"lf\" points=\"122,80 114,116\"></polyline><polyline class=\"ln\" points=\"190,82 214,116 250,116\"></polyline><polyline class=\"lf\" points=\"190,82 176,132 170,180\"></polyline><polyline class=\"ln\" points=\"190,82 120,80\"></polyline><circle class=\"hd\" cx=\"98\" cy=\"74\" r=\"15\"></circle><polyline class=\"ln\" points=\"126,82 158,62 150,98\"></polyline><line class=\"bar\" x1=\"150\" y1=\"88\" x2=\"150\" y2=\"128\"></line><rect class=\"pl\" x=\"137\" y=\"84\" width=\"26\" height=\"9\" rx=\"3\"></rect><rect class=\"pl\" x=\"137\" y=\"123\" width=\"26\" height=\"9\" rx=\"3\"></rect><rect class=\"ac\" x=\"147\" y=\"102\" width=\"6\" height=\"12\" rx=\"2\"></rect><line class=\"gh\" x1=\"140\" y1=\"150\" x2=\"146\" y2=\"126\"></line>", "inclinado": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"160\" y1=\"138\" x2=\"150\" y2=\"182\"></line><line class=\"leg\" x1=\"222\" y1=\"138\" x2=\"232\" y2=\"182\"></line><rect class=\"eq\" x=\"150\" y=\"126\" width=\"85\" height=\"15\" rx=\"7\"></rect><polygon class=\"eq\" points=\"88,52 158,124 148,134 78,62\"></polygon><polyline class=\"lf\" points=\"172,116 220,108 226,180\"></polyline><polyline class=\"ln\" points=\"172,116 110,72\"></polyline><circle class=\"hd\" cx=\"96\" cy=\"56\" r=\"15\"></circle><polyline class=\"ln\" points=\"172,116 212,110 218,180\"></polyline><polyline class=\"ln\" points=\"112,74 112,26\"></polyline><line class=\"bar\" x1=\"92\" y1=\"20\" x2=\"132\" y2=\"20\"></line><rect class=\"pl\" x=\"88\" y=\"7\" width=\"9\" height=\"26\" rx=\"3\"></rect><rect class=\"pl\" x=\"127\" y=\"7\" width=\"9\" height=\"26\" rx=\"3\"></rect><rect class=\"ac\" x=\"106\" y=\"17\" width=\"12\" height=\"6\" rx=\"2\"></rect>", "hipthrust": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"44\" y1=\"130\" x2=\"34\" y2=\"182\"></line><line class=\"leg\" x1=\"110\" y1=\"130\" x2=\"120\" y2=\"182\"></line><rect class=\"eq\" x=\"26\" y=\"115\" width=\"102\" height=\"15\" rx=\"7\"></rect><polyline class=\"lf\" points=\"198,102 238,96 244,180\"></polyline><polyline class=\"ln\" points=\"132,110 198,102\"></polyline><circle class=\"hd\" cx=\"112\" cy=\"102\" r=\"15\"></circle><polyline class=\"ln\" points=\"198,102 232,92 240,180\"></polyline><polyline class=\"ln\" points=\"140,110 170,96 194,86\"></polyline><circle class=\"pl\" cx=\"198\" cy=\"82\" r=\"21\"></circle><circle class=\"ac\" cx=\"198\" cy=\"82\" r=\"6.7\"></circle><line class=\"gh\" x1=\"200\" y1=\"150\" x2=\"200\" y2=\"124\"></line>", "elastico": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><rect class=\"eq\" x=\"236\" y=\"168\" width=\"40\" height=\"14\" rx=\"7\"></rect><polyline class=\"ln\" points=\"98,176 226,176\"></polyline><polyline class=\"ln\" points=\"98,176 102,108\"></polyline><circle class=\"hd\" cx=\"104\" cy=\"86\" r=\"15\"></circle><polyline class=\"ln\" points=\"102,112 72,132 120,140\"></polyline><line class=\"band\" x1=\"122\" y1=\"140\" x2=\"246\" y2=\"172\"></line><polyline class=\"lf\" points=\"102,116 80,140 122,146\"></polyline>", "rosca": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><polyline class=\"lf\" points=\"150,114 144,150 142,180\"></polyline><polyline class=\"ln\" points=\"150,114 156,150 158,180\"></polyline><polyline class=\"ln\" points=\"150,114 150,58\"></polyline><circle class=\"hd\" cx=\"150\" cy=\"36\" r=\"15\"></circle><polyline class=\"ln\" points=\"150,62 154,98 190,74\"></polyline><circle class=\"pl\" cx=\"194\" cy=\"72\" r=\"17\"></circle><circle class=\"ac\" cx=\"194\" cy=\"72\" r=\"5.4\"></circle><path class=\"gh\" d=\"M168 116 Q 190 104 196 90\"></path>", "prancha": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><polyline class=\"ln\" points=\"88,144 250,170 256,180\"></polyline><polyline class=\"ln\" points=\"88,144 84,180 52,180\"></polyline><circle class=\"hd\" cx=\"64\" cy=\"136\" r=\"15\"></circle>", "mob_quadril": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><polyline class=\"lf\" points=\"150,120 185,178 232,180\"></polyline><polyline class=\"ln\" points=\"150,120 110,124 106,180\"></polyline><polyline class=\"ln\" points=\"150,120 150,62\"></polyline><circle class=\"hd\" cx=\"150\" cy=\"40\" r=\"15\"></circle><polyline class=\"ln\" points=\"150,66 132,96 114,120\"></polyline><path class=\"gh\" d=\"M168 136 Q 180 118 176 98\"></path>", "mob_post": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"78\" y1=\"138\" x2=\"68\" y2=\"182\"></line><line class=\"leg\" x1=\"232\" y1=\"138\" x2=\"242\" y2=\"182\"></line><rect class=\"eq\" x=\"60\" y=\"123\" width=\"190\" height=\"15\" rx=\"7\"></rect><polyline class=\"lf\" points=\"200,122 225,142 230,180\"></polyline><polyline class=\"ln\" points=\"200,122 80,118\"></polyline><polyline class=\"ln\" points=\"200,122 142,88\"></polyline><circle class=\"hd\" cx=\"124\" cy=\"78\" r=\"15\"></circle><polyline class=\"ln\" points=\"146,92 118,104 90,112\"></polyline>", "mob_tor": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"108\" y1=\"138\" x2=\"98\" y2=\"182\"></line><line class=\"leg\" x1=\"222\" y1=\"138\" x2=\"232\" y2=\"182\"></line><rect class=\"eq\" x=\"90\" y=\"123\" width=\"150\" height=\"15\" rx=\"7\"></rect><polyline class=\"ln\" points=\"170,122 120,122 115,180\"></polyline><polyline class=\"ln\" points=\"170,122 168,64\"></polyline><circle class=\"hd\" cx=\"168\" cy=\"42\" r=\"15\"></circle><polyline class=\"lf\" points=\"168,70 196,96 218,120\"></polyline><polyline class=\"ln\" points=\"168,70 140,96 126,112\"></polyline><path class=\"gh\" d=\"M138 30 Q 168 6 198 30\"></path>", "mob_quad": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"92\" y1=\"182\" x2=\"92\" y2=\"58\"></line><line class=\"leg\" x1=\"80\" y1=\"58\" x2=\"104\" y2=\"58\"></line><polyline class=\"lf\" points=\"152,112 154,146 178,116\"></polyline><polyline class=\"ln\" points=\"152,112 150,148 150,180\"></polyline><polyline class=\"ln\" points=\"152,112 152,58\"></polyline><circle class=\"hd\" cx=\"152\" cy=\"36\" r=\"15\"></circle><polyline class=\"ln\" points=\"152,64 124,72 100,66\"></polyline><polyline class=\"ln\" points=\"152,64 168,92 176,112\"></polyline>", "core_infra": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"58\" y1=\"138\" x2=\"48\" y2=\"182\"></line><line class=\"leg\" x1=\"212\" y1=\"138\" x2=\"222\" y2=\"182\"></line><rect class=\"eq\" x=\"40\" y=\"123\" width=\"190\" height=\"15\" rx=\"7\"></rect><polyline class=\"ln\" points=\"165,118 185,70 228,72\"></polyline><polyline class=\"ln\" points=\"82,118 165,118\"></polyline><circle class=\"hd\" cx=\"60\" cy=\"112\" r=\"15\"></circle><polyline class=\"ln\" points=\"84,116 70,98 58,98\"></polyline><path class=\"gh\" d=\"M232 90 Q 250 130 244 116\"></path><line class=\"gh\" x1=\"190\" y1=\"112\" x2=\"250\" y2=\"112\"></line>", "core_prancha": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"58\" y1=\"136\" x2=\"48\" y2=\"182\"></line><line class=\"leg\" x1=\"112\" y1=\"136\" x2=\"122\" y2=\"182\"></line><rect class=\"eq\" x=\"40\" y=\"121\" width=\"90\" height=\"15\" rx=\"7\"></rect><polyline class=\"ln\" points=\"105,92 180,128 255,178\"></polyline><polyline class=\"ln\" points=\"105,92 100,118 68,118\"></polyline><circle class=\"hd\" cx=\"86\" cy=\"82\" r=\"15\"></circle>", "core_rot": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"138\" y1=\"140\" x2=\"128\" y2=\"182\"></line><line class=\"leg\" x1=\"222\" y1=\"140\" x2=\"232\" y2=\"182\"></line><rect class=\"eq\" x=\"120\" y=\"125\" width=\"120\" height=\"15\" rx=\"7\"></rect><polyline class=\"ln\" points=\"160,124 112,124 108,180\"></polyline><polyline class=\"ln\" points=\"160,124 158,66\"></polyline><circle class=\"hd\" cx=\"158\" cy=\"44\" r=\"15\"></circle><polyline class=\"ln\" points=\"158,72 124,84 100,86\"></polyline><line class=\"band\" x1=\"100\" y1=\"86\" x2=\"232\" y2=\"180\"></line><path class=\"gh\" d=\"M128 26 Q 158 4 190 26\"></path>", "core_elev": "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"78\" y1=\"144\" x2=\"68\" y2=\"182\"></line><line class=\"leg\" x1=\"222\" y1=\"144\" x2=\"232\" y2=\"182\"></line><rect class=\"eq\" x=\"60\" y=\"129\" width=\"180\" height=\"15\" rx=\"7\"></rect><polyline class=\"ln\" points=\"150,128 186,74\"></polyline><circle class=\"hd\" cx=\"196\" cy=\"54\" r=\"15\"></circle><polyline class=\"ln\" points=\"184,78 204,104 206,128\"></polyline><polyline class=\"ln\" points=\"150,128 112,96 72,110\"></polyline><line class=\"gh\" x1=\"140\" y1=\"128\" x2=\"64\" y2=\"128\"></line>"};
-const BIKE = "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><line class=\"leg\" x1=\"60\" y1=\"182\" x2=\"240\" y2=\"182\"></line><circle class=\"eq\" cx=\"86\" cy=\"138\" r=\"34\"></circle><circle class=\"__AC__\" cx=\"86\" cy=\"138\" r=\"10\"></circle><polyline class=\"leg\" points=\"104,182 124,124 112,62\"></polyline><line class=\"leg\" x1=\"100\" y1=\"60\" x2=\"128\" y2=\"60\"></line><polyline class=\"leg\" points=\"200,182 186,96\"></polyline><line class=\"leg\" x1=\"124\" y1=\"124\" x2=\"190\" y2=\"120\"></line><rect class=\"eq\" x=\"168\" y=\"84\" width=\"40\" height=\"11\" rx=\"5\"></rect><circle class=\"eq\" cx=\"156\" cy=\"142\" r=\"8\"></circle><polyline class=\"lf\" points=\"186,78 166,96 146,134\"></polyline><polyline class=\"ln\" points=\"186,78 140,44\"></polyline><circle class=\"hd\" cx=\"124\" cy=\"30\" r=\"15\"></circle><polyline class=\"ln\" points=\"144,48 114,62\"></polyline><polyline class=\"ln\" points=\"186,78 154,104 168,150\"></polyline>";
-const REST = "<line class=\"flr\" x1=\"20\" y1=\"184\" x2=\"280\" y2=\"184\"></line><rect class=\"eq\" x=\"36\" y=\"150\" width=\"46\" height=\"18\" rx=\"9\"></rect><polyline class=\"ln\" points=\"84,160 172,164\"></polyline><circle class=\"hd\" cx=\"62\" cy=\"140\" r=\"15\"></circle><polyline class=\"ln\" points=\"172,164 206,128 232,180\"></polyline><polyline class=\"ln\" points=\"92,160 70,124 56,132\"></polyline><text class=\"zz\" x=\"120\" y=\"96\">Z</text><text class=\"zz\" x=\"146\" y=\"66\">z</text><text class=\"zz\" x=\"166\" y=\"44\">z</text>";
-const TREINOS = {"A": [["Agachamento búlgaro", "bulgaro", "3 × 10–12", "por perna", "Pé de trás no banco. Joelho da frente alinhado com o pé; desça até a coxa ficar paralela ao chão."], ["Supino reto com barra", "supino", "3 × 12–15", "", "Desça a barra até o peito em 3 segundos. Pés firmes no chão, glúteo no banco."], ["Stiff com barra", "stiff", "3 × 12–15", "", "Joelhos levemente dobrados, leve o quadril para trás e mantenha as costas retas."], ["Desenvolvimento com halteres", "desenvolvimento", "3 × 12", "", "Banco a 90°, costas apoiadas. Empurre para cima sem arquear a lombar."], ["Extensão de joelho no rolo", "extensao", "3 × 15", "", "Estenda a perna sem travar o joelho e segure 1 segundo em cima."], ["Abdominal no banco declinado", "abdominal", "3 × 15", "", "Pés presos no rolo. Suba enrolando a coluna e desça devagar."]], "B": [["Remada unilateral com halter", "remada", "3 × 12", "por lado", "Joelho e mão no banco. Puxe o cotovelo em direção ao quadril, costas retas."], ["Supino inclinado com halteres", "inclinado", "3 × 12", "", "Encosto entre 30° e 45°. Desça os halteres até a linha do peito."], ["Elevação de quadril", "hipthrust", "3 × 15", "", "Costas apoiadas na borda do banco, barra sobre o quadril. Aperte o glúteo 2 s em cima."], ["Remada sentado com elásticos", "elastico", "3 × 15", "", "Elásticos presos à base do banco. Tronco ereto; junte as escápulas no fim."], ["Rosca direta + tríceps francês", "rosca", "3 × 12", "cada", "Faça a rosca com a barra e emende o tríceps francês com um halter, sem pausa."], ["Prancha", "prancha", "3 × 30–45 s", "", "Antebraços no chão, corpo em linha reta. Contraia abdômen e glúteo."]]};
-
 const MOB = [["Mobilidade de quadril","mob_quadril","30 s","por lado",2,"Joelho de trás no chão, tronco ereto; leve o quadril à frente até sentir a frente da coxa alongar."],["Alongamento de posteriores","mob_post","30 s","por perna",2,"Sentado no banco com uma perna estendida; incline o tronco à frente com as costas retas."],["Mobilidade torácica","mob_tor","10","por lado",2,"Sentado, gire o tronco devagar olhando para trás, sem mexer o quadril."],["Alongamento de quadríceps","mob_quad","30 s","por perna",2,"Em pé, apoie a mão na bike e puxe o pé em direção ao glúteo, joelhos juntos."]];
 const CORE = [["Abdominal infra no banco","core_infra","12–15","",3,"Pernas a 90°; desça devagar sem arquear a lombar."],["Prancha com apoio no banco","core_prancha","30–45 s","",3,"Antebraços no banco, corpo em linha reta, abdômen contraído."],["Rotação de tronco com elástico","core_rot","12–15","por lado",3,"Braços firmes à frente; gire só o tronco, com controle."],["Elevação de pernas sentado","core_elev","15","",3,"Tronco levemente para trás; traga os joelhos ao peito devagar."]];
 const DAYS = [
@@ -155,7 +153,7 @@ const KEY = 'treinoCasa.v1';
 function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x;}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function parseIso(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
-let S = {start: iso(mondayOf(new Date())), rest:75, sound:true, sets:{}, done:{}, history:[]};
+let S = {start: iso(mondayOf(new Date())), rest:75, sound:true, voice:true, mode:'dupla', names:['Adriano','Ester'], turn:{}, sets:{}, done:{}, history:[]};
 try{const raw=localStorage.getItem(KEY);if(raw){S=Object.assign(S,JSON.parse(raw));}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -220,7 +218,9 @@ function renderDay(k,w){
   const d=DAYS.find(x=>x.k===k), inf=dayInfo(k,w), p=plan(w), c=COLORS[inf.type];
   const isDone=!!S.done[dkey(k)];
   let h='<div class="eyebrow" style="color:'+c+'">'+d.n+(k===todayKey()?' · hoje':'')+'</div><h1>'+inf.title+'</h1><div class="sub" style="color:'+c+'">'+inf.sub+'</div>';
-  if(inf.type==='forca'){
+  if(S.mode==='dupla'&&inf.type==='forca'){h+=renderDuoForca(k,w,inf);}
+  else if(S.mode==='dupla'&&(k==='ter'||k==='qui'||k==='sab')){h+=renderDuoBike(k,w,inf);}
+  else if(inf.type==='forca'){
     const ex=TREINOS[inf.letra], st=S.sets[dkey(k)]||{};
     const total=ex.length*p.sets; let feitos=0; ex.forEach((e,i)=>{for(let j=0;j<p.sets;j++)if(st[i+'-'+j])feitos++;});
     h+='<div class="chips"><span class="chip">~45 min</span><span class="chip">'+p.sets+' séries por exercício</span><span class="chip">Descanso '+S.rest+' s</span></div>';
@@ -295,6 +295,9 @@ function renderSettings(w){
   const p=plan(w);
   let h='<div class="eyebrow" style="color:var(--red)">Ajustes</div><h1>Configurar</h1><div class="card">';
   h+='<div class="set-row"><label>Semana do programa<small>Avança sozinha toda segunda-feira</small></label><div class="wk" style="background:var(--ground)"><button data-a="wk-" aria-label="Semana anterior">−</button><span>'+w+'</span><button data-a="wk+" aria-label="Próxima semana">+</button></div></div>';
+  h+='<div class="set-row"><label>Modo de treino<small>Dupla: circuito por estações com um kit só</small></label><div class="seg"><button class="'+(S.mode==='dupla'?'on':'')+'" data-a="mode" data-v="dupla">Dupla</button><button class="'+(S.mode!=='dupla'?'on':'')+'" data-a="mode" data-v="solo">Individual</button></div></div>';
+  h+='<div class="set-row"><label>Nomes da dupla<small>Quem começa no Banco e quem começa na Bike</small></label><div style="display:flex;flex-direction:column;gap:6px"><input aria-label="Pessoa 1" data-name="0" value="'+NM(0)+'" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:120px"><input aria-label="Pessoa 2" data-name="1" value="'+NM(1)+'" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:120px"></div></div>';
+  h+='<div class="set-row"><label>Avisos por voz<small>Diz onde cada um vai no circuito</small></label><div class="seg"><button class="'+(S.voice!==false?'on':'')+'" data-a="voice" data-v="1">Ligado</button><button class="'+(S.voice===false?'on':'')+'" data-a="voice" data-v="0">Desligado</button></div></div>';
   h+='<div class="set-row"><label>Descanso entre séries</label><div class="seg">'+[60,75,90].map(s=>'<button class="'+(S.rest===s?'on':'')+'" data-a="rest" data-v="'+s+'">'+s+' s</button>').join('')+'</div></div>';
   h+='<div class="set-row"><label>Som e vibração<small>Avisos do cronômetro</small></label><div class="seg"><button class="'+(S.sound?'on':'')+'" data-a="sound" data-v="1">Ligado</button><button class="'+(!S.sound?'on':'')+'" data-a="sound" data-v="0">Desligado</button></div></div>';
   h+='</div><div class="card"><div class="ex-name" style="margin-bottom:6px">Nesta semana</div>'+
@@ -331,7 +334,7 @@ function phases(t){
   if(t==='warm5') return [{name:'Aquecimento',hint:'Bike leve',secs:300,kind:'warm'}];
   if(t==='cool10') return [{name:'Soltar as pernas',hint:'Bike leve',secs:600,kind:'leve'}];
 }
-const BG={forte:'#C8102E',leve:'#2A5FCF',warm:'#1F4FB8',mod:'#173E93',rec:'#2F7D4F'};
+const BG={duo:'#16161A',troca:'#4A463F',forte:'#C8102E',leve:'#2A5FCF',warm:'#1F4FB8',mod:'#173E93',rec:'#2F7D4F'};
 let T=null;
 function openTimer(type){
   ensureAudio();
@@ -351,9 +354,9 @@ function tick(){
   const e=elapsed();
   if(e>=T.total){finishTimer(true);return;}
   let s=0,i=0;for(;i<T.ph.length;i++){if(e<s+T.ph[i].secs)break;s+=T.ph[i].secs;}
-  if(i!==T.idx){if(T.idx>=0)beep(T.ph[i].kind==='forte'?3:1,T.ph[i].kind==='forte'?1180:760);T.idx=i;drawTimer();}
+  if(i!==T.idx){if(T.idx>=0)beep(T.ph[i].kind==='forte'||T.ph[i].kind==='duo'?3:1,T.ph[i].kind==='forte'||T.ph[i].kind==='duo'?1180:760);T.idx=i;drawTimer();if(T.since)speak(T.ph[i].say);}
   const left=s+T.ph[i].secs-e;
-  if(T.ph[i].kind==='forte'&&left<=3.2&&left>3&&T.since)beep(1,600,.08);
+  if((T.ph[i].kind==='forte'||T.ph[i].kind==='duo'||T.ph[i].kind==='troca')&&T.since){const c=Math.ceil(left);if(c<=3&&c>=1&&T.cd!==i+'-'+c){T.cd=i+'-'+c;beep(1,600,.08);}}
   const el=$('#ov'); if(!el)return;
   el.querySelector('.clock').textContent=fmt(left);
   el.querySelector('.bar div').style.width=(100*e/T.total)+'%';
@@ -363,23 +366,158 @@ function tick(){
 function drawTimer(){
   const i=Math.max(0,T.idx),p=T.ph[i],nx=T.ph[i+1];
   $('#layer').innerHTML='<div class="overlay" id="ov" style="background:'+BG[p.kind]+'"><div class="ot"><span class="h" style="font-weight:800;font-size:20px;letter-spacing:1px">'+(i+1)+' / '+T.ph.length+'</span><button data-a="tclose">Encerrar</button></div>'+
-    '<div class="mid"><div class="ph">'+p.name+'</div><div class="hint">'+p.hint+'</div><div class="clock">'+fmt(p.secs)+'</div><div class="nx">'+(nx?'Depois: '+nx.name+' · '+fmt(nx.secs):'Última etapa')+'</div></div>'+
+    '<div class="mid"><div class="ph"'+(p.duo?' style="font-size:32px"':'')+'>'+p.name+'</div><div class="hint">'+p.hint+'</div><div class="clock"'+(p.duo?' style="font-size:96px"':'')+'>'+fmt(p.secs)+'</div>'+duoRows(p)+'<div class="nx">'+(nx?'Depois: '+nx.name+' · '+fmt(nx.secs):'Última etapa')+'</div></div>'+
     '<div class="bar"><div style="width:0"></div></div><div class="meta"><span class="el"></span><span>'+(S.sound?'Som ligado':'Som desligado')+'</span></div>'+
     '<div class="ctr"><button data-a="tpause">Pausar</button><button class="sec" data-a="tskip">Pular etapa</button></div>'+
     (T.confirm?'<div class="confirm"><p>Encerrar o cronômetro agora?</p><div><button data-a="tno">Continuar</button><button class="red" data-a="tyes">Encerrar</button></div></div>':'')+'</div>';
 }
 function finishTimer(completed){
   clearInterval(T.int);unlockScreen();
-  const t=T.type, day=T.day; T=null; $('#layer').innerHTML='';
+  const t=T.type, day=T.day, dt=T.duoTurn; T=null; $('#layer').innerHTML='';
   if(completed){beep(3,990);
-    if(t==='int'||t==='long'||t==='easy'){markDone(day);toast('Pedal concluído!');}
+    if(dt){duoBikeDone(day);}
+    else if(t==='duo'){markDone(day);toast('Circuito em dupla concluído!');}
+    else if(t==='int'||t==='long'||t==='easy'){markDone(day);toast('Pedal concluído!');}
     else toast('Tempo concluído');}
   render();
 }
 function markDone(k){
   const w=weekNo(), inf=dayInfo(k,w);
-  if(!S.done[dkey(k)]){S.done[dkey(k)]=true;S.history.push({date:iso(new Date()),title:inf.title,type:inf.type,week:w});}
+  if(!S.done[dkey(k)]){S.done[dkey(k)]=true;S.history.push({date:iso(new Date()),title:inf.title+(S.mode==='dupla'?' · dupla':''),type:inf.type,week:w});}
   save();
+}
+
+// ================= MODO DUPLA =================
+const STC={'Banco':'#6B3FA0','Peso':'#C8102E','Bike':'#1F4FB8','Chão':'#2F7D4F','Rua':'#2F7D4F'};
+const STATIONS=['Banco','Peso','Bike','Chão'];
+const BIKE_TIP='Pedal forte: mais carga ou mais rotação. Esforço 8 de 10.';
+const DUO={
+ A:[[['Banco','Búlgaro sem peso','bulgaro_livre','Pé de trás no banco, mãos na cintura. Troque de perna na metade.'],
+     ['Peso','Stiff com barra','stiff','Joelhos levemente dobrados, quadril para trás, costas retas.'],
+     ['Bike','Tiro na bike','bike',BIKE_TIP],
+     ['Chão','Flexão de braço','flexao','Corpo em linha reta. Se precisar, apoie os joelhos no chão.']],
+    [['Banco','Extensão de joelho no rolo','extensao','Troque de perna na metade. Segure 1 s com a perna estendida.'],
+     ['Peso','Desenvolvimento em pé','desenv_pe','Abdômen firme; empurre a barra acima da cabeça sem arquear a lombar.'],
+     ['Bike','Tiro na bike','bike',BIKE_TIP],
+     ['Chão','Prancha','prancha','Antebraços no chão, corpo reto, abdômen e glúteo contraídos.']]],
+ B:[[['Banco','Remada sentado com elásticos','elastico','Elásticos presos à base do banco. Tronco ereto; junte as escápulas.'],
+     ['Peso','Agachamento com barra','agach_barra','Barra apoiada nos ombros, peso nos calcanhares, desça até a coxa paralela.'],
+     ['Bike','Tiro na bike','bike',BIKE_TIP],
+     ['Chão','Elevação de quadril no chão','ponte_chao','Pés apoiados; suba o quadril e aperte o glúteo 2 s em cima.']],
+    [['Banco','Abdominal declinado','abdominal','Pés presos no rolo. Suba enrolando a coluna, desça devagar.'],
+     ['Peso','Remada curvada com barra','remada_curv','Tronco inclinado, costas retas; puxe a barra em direção ao umbigo.'],
+     ['Bike','Tiro na bike','bike',BIKE_TIP],
+     ['Chão','Afundo alternado','afundo','Passo à frente, joelho de trás quase no chão; alterne as pernas.']]]
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function NM(i){return esc((S.names&&S.names[i])||(i?'Ester':'Adriano'));}
+function figOf(k){return k==='bike'?BIKE.replace(/__AC__/g,'acb'):FIG[k];}
+function duoPlan(w){return {voltas:w<=2?2:3, restV:w>=4?45:60, work:w>=7?50:45};}
+function stChip(st,big){return '<span style="display:inline-block;background:'+STC[st]+';color:#fff;border-radius:9px;padding:'+(big?'6px 12px':'3px 9px')+';font-family:\'Barlow Condensed\';font-weight:800;font-size:'+(big?20:14)+'px;letter-spacing:.5px">'+st.toUpperCase()+'</span>';}
+function bikeFirst(w){return w%2===1?0:1;}
+
+function duoPhases(letra){
+  const w=weekNo(), dp=duoPlan(w), troca=60-dp.work, ph=[], a=NM(0), b=NM(1);
+  ph.push({name:'Aquecimento',hint:'Revezado',secs:180,kind:'warm',duo:{a:{st:'Bike',ex:'Bike leve',fig:'bike'},b:{st:'Chão',ex:'Polichinelo e mobilidade',fig:'mob_quadril'}},say:'Aquecimento. '+a+' na bike. '+b+', polichinelo.'});
+  ph.push({name:'Aquecimento',hint:'Trocou!',secs:180,kind:'warm',duo:{a:{st:'Chão',ex:'Polichinelo e mobilidade',fig:'mob_quadril'},b:{st:'Bike',ex:'Bike leve',fig:'bike'}},say:'Troca. '+b+' na bike. '+a+', polichinelo.'});
+  DUO[letra].forEach((bl,bi)=>{
+    for(let v=1;v<=dp.voltas;v++){
+      for(let s=0;s<4;s++){
+        const ea=bl[s], eb=bl[(s+2)%4];
+        const duo={a:{st:ea[0],ex:ea[1],fig:ea[2]},b:{st:eb[0],ex:eb[1],fig:eb[2]}};
+        if(s>0||v>1||bi>0) ph.push({name:'Troca',hint:'Vá para a próxima estação',secs:troca,kind:'troca',duo,next:true,say:a+', '+ea[0]+'. '+b+', '+eb[0]+'.'});
+        ph.push({name:'Bloco '+(bi+1)+' · Volta '+v+'/'+dp.voltas,hint:'Estação '+(s+1)+' de 4',secs:dp.work,kind:'duo',duo,say:(s===0&&v===1&&bi===0)?(a+', '+ea[0]+'. '+b+', '+eb[0]+'. Vai!'):''});
+      }
+      if(v<dp.voltas) ph.push({name:'Descanso',hint:'Água e respiração',secs:dp.restV,kind:'leve',say:'Descanso.'});
+    }
+    if(bi===0) ph.push({name:'Descanso entre blocos',hint:'Próximo: bloco 2',secs:120,kind:'leve',say:'Fim do bloco 1. Descanso de dois minutos.'});
+  });
+  ph.push({name:'Desaceleração',hint:'Revezado',secs:300,kind:'rec',duo:{a:{st:'Bike',ex:'Bike leve',fig:'bike'},b:{st:'Chão',ex:'Alongamento',fig:'mob_post'}},say:'Circuito concluído! '+a+' na bike leve. '+b+', alongamento.'});
+  ph.push({name:'Desaceleração',hint:'Trocou!',secs:300,kind:'rec',duo:{a:{st:'Chão',ex:'Alongamento',fig:'mob_post'},b:{st:'Bike',ex:'Bike leve',fig:'bike'}},say:'Troca. '+b+' na bike leve. '+a+', alongamento.'});
+  return ph;
+}
+function openCustom(ph,type,extra){
+  ensureAudio();
+  T=Object.assign({type,ph,total:ph.reduce((a,b)=>a+b.secs,0),acc:0,since:null,idx:-1,int:null,confirm:false,day:view.day},extra||{});
+  drawTimer(); toggleTimer();
+}
+function speak(t){
+  if(!t||!S.sound||S.voice===false) return;
+  try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+function duoRows(p){
+  if(!p.duo) return '';
+  const row=(i,x)=>'<div style="display:flex;gap:10px;align-items:center;background:#ffffff14;border-radius:16px;padding:8px 10px;text-align:left">'+
+    '<svg viewBox="0 0 300 200" style="flex:none;width:104px;height:69px;background:#F4F1EA;border-radius:10px" aria-hidden="true">'+figOf(x.fig)+'</svg>'+
+    '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-weight:700;font-size:15px;opacity:.9">'+NM(i)+(p.next?' → próximo':'')+'</span><span>'+stChip(x.st,true)+'</span><span style="font-family:\'Barlow Condensed\';font-weight:700;font-size:21px;line-height:1.05">'+esc(x.ex)+'</span></div></div>';
+  return '<div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:420px;margin-top:10px">'+row(0,p.duo.a)+row(1,p.duo.b)+'</div>';
+}
+
+// ---- dupla: dias de força
+function renderDuoForca(k,w,inf){
+  const dp=duoPlan(w), L=inf.letra, isDone=!!S.done[dkey(k)], tot=Math.round(duoPhases(L).reduce((a,b)=>a+b.secs,0)/60);
+  let h='<div class="chips"><span class="chip">'+tot+' min</span><span class="chip">'+dp.voltas+' voltas por bloco</span><span class="chip">'+dp.work+' s + '+(60-dp.work)+' s troca</span><span class="chip">Descanso '+dp.restV+' s</span></div>';
+  h+='<div class="alt" style="border-color:#16161A">'+NM(0)+' começa no '+stChip('Banco')+' e '+NM(1)+' na '+stChip('Bike')+'. A cada estação os dois avançam: Banco → Peso → Bike → Chão.</div>';
+  h+='<button class="btn big '+(isDone?'light':'red')+'" data-a="duo" data-l="'+L+'">'+(isDone?'✓ Feito · iniciar de novo':'▶ Iniciar circuito em dupla')+'</button>';
+  h+='<p class="note" style="margin:8px 0 0">O cronômetro já inclui o aquecimento e a desaceleração revezados e avisa, por voz, onde cada um vai.</p>';
+  DUO[L].forEach((bl,bi)=>{
+    h+='<div class="eyebrow" style="color:var(--ink);margin-top:22px">Bloco '+(bi+1)+' · '+dp.voltas+' voltas</div>';
+    bl.forEach((e,i)=>{
+      h+='<div class="card" style="border-top:8px solid '+STC[e[0]]+'"><div class="ex-head" style="justify-content:space-between"><span style="display:flex;gap:10px;align-items:center">'+stChip(e[0],true)+'<span class="ex-name">'+e[1]+'</span></span><span class="reps" style="color:'+STC[e[0]]+'">'+dp.work+' s</span></div>'+svg(figOf(e[2]),e[1])+'<p class="tip" style="margin-top:0">'+e[3]+'</p></div>';
+    });
+  });
+  h+='<p class="note"><b>Progressão automática:</b> semanas 1–2 com 2 voltas, depois 3. Da semana 4, descanso entre voltas de 45 s. Da semana 7, 50 s de exercício e 10 s de troca.</p>';
+  return h;
+}
+
+// ---- dupla: circuito com marcação por pessoa
+function circuitDuo(list,tag,title,intro,rest){
+  const k=dkey(view.day), st=S.sets[k]||{};
+  let h='<div class="eyebrow" style="color:var(--ink);margin-top:22px">'+title+'</div><p class="note" style="margin:2px 0 8px">'+intro+'</p>';
+  list.forEach((e,i)=>{
+    const m=String(e[2]).match(/^(\d+)(?:–(\d+))? s$/); const secs=m?+(m[2]||m[1]):0;
+    let rows='';
+    [0,1].forEach(p=>{let b='';for(let j=0;j<e[4];j++){const id=tag+p+'-'+i+'-'+j,on=st[id];b+='<button class="set'+(on?' on':'')+'" style="width:40px;height:40px" data-a="cset" data-id="'+id+'" data-r="'+(rest?1:0)+'" aria-label="'+NM(p)+' série '+(j+1)+'">'+(on?'✓':(j+1))+'</button>';}
+      rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px"><span style="font-weight:700;font-size:14px">'+NM(p)+'</span><div class="sets" style="gap:6px">'+b+'</div></div>';});
+    h+='<div class="card"><div class="ex-head"><span class="num">'+(i+1)+'</span><span class="ex-name">'+e[0]+'</span></div>'+svg(FIG[e[1]],e[0])+
+      '<div class="ex-row"><div class="reps">'+e[4]+' × '+e[2]+(e[3]?' <small>'+e[3]+'</small>':'')+'</div>'+(secs?'<button class="btn light" style="background:var(--ground)" data-a="mini" data-s="'+secs+'" data-n="'+esc(e[0])+'">▶ '+secs+' s</button>':'')+'</div>'+rows+'<p class="tip">'+e[5]+'</p></div>';
+  });
+  return h;
+}
+
+// ---- dupla: dias de bike (revezamento)
+function renderDuoBike(k,w,inf){
+  const t=k==='ter'?'int':k==='sab'?'long':'easy';
+  const ph=phases(t), tot=Math.round(ph.reduce((a,b)=>a+b.secs,0)/60);
+  const turns=(S.turn&&S.turn[dkey(k)])||0, first=bikeFirst(w), order=[first,1-first], isDone=!!S.done[dkey(k)];
+  const onBike=turns<2?order[turns]:null, off=onBike===null?null:1-onBike;
+  const outside=k==='ter'?'Circuito de core + polichinelo e caminhada leve':k==='qui'?'Mobilidade e alongamento + caminhada leve':'Caminhada rápida na rua (mesmo tempo) e circuito de core no fim';
+  let h='<div class="chips"><span class="chip">'+tot+' min cada</span><span class="chip">'+(k==='ter'?'Esforço 8–9 nos tiros':k==='sab'?'Esforço 5–6':'Esforço 3–4')+'</span><span class="chip">Revezamento</span></div>';
+  h+='<div class="card" style="background:#16161A;color:#fff">';
+  if(onBike!==null){
+    h+='<div style="font-size:13px;font-weight:700;letter-spacing:1.5px;opacity:.8">TURNO '+(turns+1)+' DE 2</div>'+
+      '<div style="display:flex;gap:10px;align-items:center;margin:8px 0">'+stChip('Bike',true)+'<b style="font-size:20px">'+NM(onBike)+'</b></div>'+
+      '<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">'+stChip(k==='sab'?'Rua':(k==='ter'?'Banco':'Chão'),true)+'<span style="font-size:15px"><b>'+NM(off)+'</b> · '+outside+'</span></div>'+
+      '<button class="btn big red" data-a="dbike" data-t="'+t+'">▶ Iniciar bike — '+NM(onBike)+'</button>';
+  } else {
+    h+='<div style="font-family:\'Barlow Condensed\';font-weight:800;font-size:30px">✓ Os dois pedalaram hoje</div><button class="btn light" style="margin-top:10px" data-a="dreset">Recomeçar revezamento</button>';
+  }
+  h+='</div>';
+  h+='<div class="card">'+svg(BIKE.replace(/__AC__/g,'acb'),'Bicicleta ergométrica').replace('class="fig"','class="fig" style="margin:0 0 12px"');
+  h+='<div class="tl">'+ph.map(x=>'<div style="flex:'+x.secs+' 1 0;height:'+({forte:100,leve:34,mod:66,warm:42,rec:40}[x.kind])+'%;background:'+({forte:'#C8102E',leve:'#9DB6EC',mod:'#5A82D6',warm:'#9DB6EC',rec:'#8CC3A2'}[x.kind])+'"></div>').join('')+'</div>';
+  h+='<div class="tll"><span>0</span><span>'+tot+' min</span></div></div>';
+  if(k==='ter') h+=circuitDuo(CORE,'dc','Circuito de core · quem está fora da bike','Os 4 em sequência, 1 min de descanso ao fim de cada volta. 3 voltas. Cada um marca as próprias séries.',true);
+  if(k==='qui') h+=circuitDuo(MOB,'dm','Mobilidade e alongamento · quem está fora da bike','Sem pressa: respire fundo e não force até doer.',false);
+  if(k==='sab') h+=circuitDuo(CORE,'dc','Circuito de core · no fim do seu turno fora da bike','Depois da caminhada. Os 4 em sequência, 3 voltas.',true);
+  if(k!=='qui') h+='<div class="card"><div class="ex-name" style="margin-bottom:6px">Esforço (0–10)</div>'+eff('3–4','#9DB6EC','<b>Leve</b> · conversa normal')+eff('5–6','#5A82D6','<b>Moderado</b> · só frases curtas')+eff('8–9','#C8102E','<b>Forte</b> · não dá para falar')+'</div>';
+  h+='<p class="note">Quem começa na bike alterna a cada semana. Nesta semana: '+NM(first)+'.</p>';
+  return h;
+}
+function duoBikeDone(day){
+  const k=dkey(day); S.turn=S.turn||{}; S.turn[k]=(S.turn[k]||0)+1; save();
+  const w=weekNo(), first=bikeFirst(w), nxt=[first,1-first][S.turn[k]];
+  if(S.turn[k]>=2){markDone(day);toast('Revezamento concluído!');speak('Revezamento concluído. Bom trabalho, '+NM(0)+' e '+NM(1)+'!');}
+  else {toast('Trocar! '+(nxt===0?(S.names&&S.names[0])||'Adriano':(S.names&&S.names[1])||'Ester')+' na bike');speak('Trocar! '+NM(nxt)+' na bike.');}
 }
 
 document.addEventListener('click',ev=>{
@@ -392,6 +530,12 @@ document.addEventListener('click',ev=>{
   else if(a==='cset'){ensureAudio();const k=dkey(view.day);S.sets[k]=S.sets[k]||{};const id=b.dataset.id;S.sets[k][id]=!S.sets[k][id];save();if(S.sets[k][id]&&b.dataset.r==='1')startRest();render();}
   else if(a==='finish'){if(!S.done[dkey(view.day)]){markDone(view.day);toast('Treino concluído!');}render();}
   else if(a==='timer'){openTimer(b.dataset.t);}
+  else if(a==='duo'){openCustom(duoPhases(b.dataset.l),'duo');}
+  else if(a==='dbike'){openCustom(phases(b.dataset.t),b.dataset.t,{duoTurn:true});speak(NM(((S.turn&&S.turn[dkey(view.day)])||0)===0?bikeFirst(weekNo()):1-bikeFirst(weekNo()))+' na bike.');}
+  else if(a==='dreset'){S.turn=S.turn||{};S.turn[dkey(view.day)]=0;save();render();}
+  else if(a==='mini'){openCustom([{name:b.dataset.n,hint:'Segure firme',secs:+b.dataset.s,kind:'rec'}],'mini');}
+  else if(a==='mode'){S.mode=b.dataset.v;save();render();}
+  else if(a==='voice'){S.voice=b.dataset.v==='1';save();render();}
   else if(a==='tpause'){toggleTimer();}
   else if(a==='tskip'){skipPhase();}
   else if(a==='tclose'){T.confirm=true;drawTimer();tick();}
@@ -406,6 +550,7 @@ document.addEventListener('click',ev=>{
     else{b.dataset.c='1';b.textContent='Confirmar';b.className='btn red';}
   }
 });
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.name!==undefined){S.names=S.names||['Adriano','Ester'];S.names[+t.dataset.name]=t.value.trim()||(t.dataset.name==='0'?'Adriano':'Ester');save();}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&T&&T.since)lockScreen();});
 render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
