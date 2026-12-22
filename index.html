@@ -215,10 +215,13 @@ function render(){
 }
 
 function renderDay(k,w){
-  const d=DAYS.find(x=>x.k===k), inf=dayInfo(k,w), p=plan(w), c=COLORS[inf.type];
+  const d=DAYS.find(x=>x.k===k), p=plan(w); let inf=dayInfo(k,w); const c=COLORS[inf.type];
+  if(k!=='dom'&&S.noEq&&S.noEq[dkey(k)]){inf=Object.assign({},inf,inf.type==='forca'?{title:'Sem equipamento',sub:'Treino '+inf.letra+' · corpo, mochila, cadeira e degrau'}:{title:k==='ter'?'Caminhada intervalada':k==='sab'?'Caminhada longa':'Caminhada leve',sub:'No lugar da bike'});}
   const isDone=!!S.done[dkey(k)];
   let h='<div class="eyebrow" style="color:'+c+'">'+d.n+(k===todayKey()?' · hoje':'')+'</div><h1>'+inf.title+'</h1><div class="sub" style="color:'+c+'">'+inf.sub+'</div>';
-  if(S.mode==='dupla'&&inf.type==='forca'){h+=renderDuoForca(k,w,inf);}
+  if(k!=='dom')h+=noEqToggle(k);
+  if(k!=='dom'&&S.noEq&&S.noEq[dkey(k)]){h+=renderNoEq(k,w,inf);}
+  else if(S.mode==='dupla'&&inf.type==='forca'){h+=renderDuoForca(k,w,inf);}
   else if(S.mode==='dupla'&&(k==='ter'||k==='qui'||k==='sab')){h+=renderDuoBike(k,w,inf);}
   else if(inf.type==='forca'){
     const ex=TREINOS[inf.letra], st=S.sets[dkey(k)]||{};
@@ -366,7 +369,7 @@ function tick(){
 function drawTimer(){
   const i=Math.max(0,T.idx),p=T.ph[i],nx=T.ph[i+1];
   $('#layer').innerHTML='<div class="overlay" id="ov" style="background:'+BG[p.kind]+'"><div class="ot"><span class="h" style="font-weight:800;font-size:20px;letter-spacing:1px">'+(i+1)+' / '+T.ph.length+'</span><button data-a="tclose">Encerrar</button></div>'+
-    '<div class="mid"><div class="ph"'+(p.duo?' style="font-size:32px"':'')+'>'+p.name+'</div><div class="hint">'+p.hint+'</div><div class="clock"'+(p.duo?' style="font-size:96px"':'')+'>'+fmt(p.secs)+'</div>'+duoRows(p)+'<div class="nx">'+(nx?'Depois: '+nx.name+' · '+fmt(nx.secs):'Última etapa')+'</div></div>'+
+    '<div class="mid"><div class="ph"'+(p.duo?' style="font-size:32px"':'')+'>'+p.name+'</div><div class="hint">'+p.hint+'</div><div class="clock"'+(p.duo||p.fig?' style="font-size:96px"':'')+'>'+fmt(p.secs)+'</div>'+(p.fig&&!p.duo?'<svg viewBox="0 0 300 200" style="width:100%;max-width:340px;height:auto;background:#F4F1EA;border-radius:16px;margin-top:10px" aria-hidden="true">'+(p.fig==='bike'?BIKE.replace(/__AC__/g,'acb'):FIG[p.fig])+'</svg>':'')+duoRows(p)+'<div class="nx">'+(nx?'Depois: '+nx.name+' · '+fmt(nx.secs):'Última etapa')+'</div></div>'+
     '<div class="bar"><div style="width:0"></div></div><div class="meta"><span class="el"></span><span>'+(S.sound?'Som ligado':'Som desligado')+'</span></div>'+
     '<div class="ctr"><button data-a="tpause">Pausar</button><button class="sec" data-a="tskip">Pular etapa</button></div>'+
     (T.confirm?'<div class="confirm"><p>Encerrar o cronômetro agora?</p><div><button data-a="tno">Continuar</button><button class="red" data-a="tyes">Encerrar</button></div></div>':'')+'</div>';
@@ -377,13 +380,14 @@ function finishTimer(completed){
   if(completed){beep(3,990);
     if(dt){duoBikeDone(day);}
     else if(t==='duo'){markDone(day);toast('Circuito em dupla concluído!');}
+    else if(t==='neq'||t==='walkint'||t==='walklong'||t==='walkeasy'){markDone(day);toast('Treino concluído!');}
     else if(t==='int'||t==='long'||t==='easy'){markDone(day);toast('Pedal concluído!');}
     else toast('Tempo concluído');}
   render();
 }
 function markDone(k){
   const w=weekNo(), inf=dayInfo(k,w);
-  if(!S.done[dkey(k)]){S.done[dkey(k)]=true;S.history.push({date:iso(new Date()),title:inf.title+(S.mode==='dupla'?' · dupla':''),type:inf.type,week:w});}
+  if(!S.done[dkey(k)]){S.done[dkey(k)]=true;S.history.push({date:iso(new Date()),title:(S.noEq&&S.noEq[dkey(k)]&&k!=='dom'?(inf.type==='forca'?'Treino sem equipamento':'Caminhada'):inf.title)+(S.mode==='dupla'?' · dupla':''),type:inf.type,week:w});}
   save();
 }
 
@@ -520,6 +524,77 @@ function duoBikeDone(day){
   else {toast('Trocar! '+(nxt===0?(S.names&&S.names[0])||'Adriano':(S.names&&S.names[1])||'Ester')+' na bike');speak('Trocar! '+NM(nxt)+' na bike.');}
 }
 
+// ================= SEM EQUIPAMENTO =================
+const NOEQ=[
+ ['Agachamento com mochila','agach_mochila','Mochila com livros ou garrafas (5–8 kg) nas costas. Desça até a coxa paralela, peso nos calcanhares.'],
+ ['Flexão inclinada na cadeira','flexao_incl','Mãos no assento de uma cadeira firme encostada na parede. Corpo em linha reta. Mais forte: flexão no chão.'],
+ ['Corrida parada','corrida_parada','Eleve os joelhos alternando, sem pular. Braços acompanham. Esforço 7–8 de 10.'],
+ ['Stiff com mochila','stiff_mochila','Segure a mochila à frente. Joelhos levemente dobrados, quadril para trás, costas retas.'],
+ ['Subida no degrau','degrau','Degrau de escada firme. Suba com uma perna e desça devagar; alterne as pernas.'],
+ ['Prancha','prancha','Antebraços no chão, corpo reto, abdômen e glúteo contraídos.']
+];
+function noEqPlan(w){return {voltas:w<=2?2:3, work:w>=7?50:45, reps:Math.min(10,7+Math.ceil(w/2))};}
+function noEqToggle(k){
+  const on=!!(S.noEq&&S.noEq[dkey(k)]);
+  return '<div class="seg" style="display:inline-flex;margin:0 0 12px;background:#fff"><button class="'+(on?'':'on')+'" data-a="noeq" data-v="0">Com equipamento</button><button class="'+(on?'on':'')+'" data-a="noeq" data-v="1">Sem equipamento</button></div>';
+}
+function noEqPhases(t){
+  const w=weekNo(), np=noEqPlan(w), p=plan(w), ph=[];
+  if(t==='neq'){
+    ph.push({name:'Aquecimento',hint:'Marcha no lugar, giros de braço e quadril',secs:180,kind:'warm',fig:'caminhada',say:'Aquecimento. Marcha no lugar.'});
+    for(let v=1;v<=np.voltas;v++){
+      NOEQ.forEach((e,i)=>{
+        ph.push({name:e[0],hint:'Volta '+v+'/'+np.voltas+' · exercício '+(i+1)+' de 6',secs:np.work,kind:'forte',fig:e[1],say:e[0]+'. Vai!'});
+        const last=i===NOEQ.length-1;
+        if(!last) ph.push({name:'Descanso',hint:'Próximo: '+NOEQ[i+1][0],secs:60-np.work,kind:'troca',fig:NOEQ[i+1][1],say:'Descanso. Próximo: '+NOEQ[i+1][0]+'.'});
+      });
+      if(v<np.voltas) ph.push({name:'Descanso entre voltas',hint:'Próximo: '+NOEQ[0][0],secs:60,kind:'leve',fig:NOEQ[0][1],say:'Fim da volta. Um minuto de descanso.'});
+    }
+    ph.push({name:'Desaceleração',hint:'Caminhe devagar e alongue',secs:180,kind:'rec',fig:'mob_post',say:'Treino concluído! Caminhe devagar e alongue.'});
+  }
+  if(t==='walkint'){
+    ph.push({name:'Aquecimento',hint:'Caminhada em ritmo normal',secs:300,kind:'warm',fig:'caminhada',say:'Aquecimento. Caminhada normal.'});
+    for(let i=1;i<=np.reps;i++){
+      ph.push({name:'Rápido '+i+'/'+np.reps,hint:'Bem rápido ou subindo ladeira/escada',secs:60,kind:'forte',fig:'caminhada',say:'Rápido!'});
+      if(i<np.reps) ph.push({name:'Normal',hint:'Recupere o fôlego andando',secs:120,kind:'leve',fig:'caminhada',say:'Normal.'});
+    }
+    ph.push({name:'Desaceleração',hint:'Caminhada leve',secs:300,kind:'leve',fig:'caminhada',say:'Desaceleração.'});
+  }
+  if(t==='walklong'){
+    ph.push({name:'Aquecimento',hint:'Comece leve',secs:300,kind:'warm',fig:'caminhada',say:'Aquecimento.'});
+    ph.push({name:'Caminhada rápida',hint:'Esforço 5–6 · só frases curtas',secs:(p.longo-10)*60,kind:'mod',fig:'caminhada',say:'Caminhada rápida.'});
+    ph.push({name:'Desaceleração',hint:'Termine leve',secs:300,kind:'leve',fig:'caminhada',say:'Desaceleração.'});
+  }
+  if(t==='walkeasy') ph.push({name:'Caminhada leve',hint:'Esforço 3–4 · conversa normal',secs:1800,kind:'rec',fig:'caminhada',say:'Caminhada leve.'});
+  return ph;
+}
+function renderNoEq(k,w,inf){
+  const np=noEqPlan(w), isDone=!!S.done[dkey(k)], duo=S.mode==='dupla';
+  const btn=(t,label)=>'<button class="btn big '+(isDone?'light':'red')+'" data-a="neqtimer" data-t="'+t+'">'+(isDone?'✓ Feito · iniciar de novo':label)+'</button>';
+  const tot=t=>Math.round(noEqPhases(t).reduce((a,b)=>a+b.secs,0)/60);
+  let h='';
+  if(inf.type==='forca'){
+    h+='<div class="chips"><span class="chip">'+tot('neq')+' min</span><span class="chip">'+np.voltas+' voltas</span><span class="chip">'+np.work+' s + '+(60-np.work)+' s descanso</span></div>';
+    h+='<div class="alt" style="border-color:#2F7D4F">Sem disputa de equipamento: '+(duo?NM(0)+' e '+NM(1)+' fazem tudo juntos, ao mesmo tempo.':'cada exercício usa só o corpo, uma mochila, uma cadeira e um degrau.')+'</div>';
+    h+=btn('neq','▶ Iniciar treino sem equipamento');
+    h+='<p class="note" style="margin:8px 0 0">O cronômetro inclui aquecimento e desaceleração e anuncia cada exercício por voz.</p>';
+    h+='<div class="eyebrow" style="color:var(--ink);margin-top:22px">Circuito · '+np.voltas+' voltas</div>';
+    NOEQ.forEach((e,i)=>{h+='<div class="card"><div class="ex-head" style="justify-content:space-between"><span style="display:flex;gap:10px;align-items:center"><span class="num">'+(i+1)+'</span><span class="ex-name">'+e[0]+'</span></span><span class="reps">'+np.work+' s</span></div>'+svg(FIG[e[1]],e[0])+'<p class="tip" style="margin-top:0">'+e[2]+'</p></div>';});
+    h+='<p class="note"><b>Cuidado:</b> nada de saltos repetidos por enquanto — poupa joelhos e tornozelos. Confira se a cadeira e o degrau estão firmes antes de começar.</p>';
+  } else {
+    const t=k==='ter'?'walkint':k==='sab'?'walklong':'walkeasy';
+    const title=k==='ter'?'Caminhada intervalada':k==='sab'?'Caminhada rápida longa':'Caminhada leve';
+    h+='<div class="chips"><span class="chip">'+tot(t)+' min</span><span class="chip">'+title+'</span>'+(duo?'<span class="chip">Os dois juntos</span>':'')+'</div>';
+    h+='<div class="card">'+svg(FIG.caminhada,'Pessoa caminhando').replace('class="fig"','class="fig" style="margin:0"')+'</div>';
+    h+=btn(t,'▶ Iniciar '+title.toLowerCase());
+    if(k==='ter') h+='<div class="card">'+step('5 min','Aquecimento em ritmo normal.')+step(np.reps+' ×','<b>1 min bem rápido</b> (ou subindo ladeira) + <b>2 min normal</b>.')+step('5 min','Desaceleração leve.')+'</div>';
+    if(k==='sab') h+='<div class="card">'+step('5 min','Começo leve.')+step((plan(w).longo-10)+' min','Ritmo rápido e constante: dá para falar frases curtas.')+step('5 min','Termine leve.')+'</div>';
+    if(k!=='qui') h+='<div class="card"><div class="ex-name" style="margin-bottom:6px">Alternativa: escada</div><p class="tip" style="margin:0">Escada do prédio ou de uma praça: suba em ritmo forte e desça devagar, por 15–20 min. Segure no corrimão.</p></div>';
+    if(k==='qui') h+=(duo?circuitDuo(MOB,'nm','Mobilidade e alongamento','Depois da caminhada. Onde diz banco, use uma cadeira firme.',false):circuit(MOB,'nm','Mobilidade e alongamento','Depois da caminhada. Onde diz banco, use uma cadeira firme.',false));
+  }
+  return h;
+}
+
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]'); if(!b) return;
   const a=b.dataset.a;
@@ -530,6 +605,8 @@ document.addEventListener('click',ev=>{
   else if(a==='cset'){ensureAudio();const k=dkey(view.day);S.sets[k]=S.sets[k]||{};const id=b.dataset.id;S.sets[k][id]=!S.sets[k][id];save();if(S.sets[k][id]&&b.dataset.r==='1')startRest();render();}
   else if(a==='finish'){if(!S.done[dkey(view.day)]){markDone(view.day);toast('Treino concluído!');}render();}
   else if(a==='timer'){openTimer(b.dataset.t);}
+  else if(a==='noeq'){S.noEq=S.noEq||{};S.noEq[dkey(view.day)]=b.dataset.v==='1';save();render();}
+  else if(a==='neqtimer'){openCustom(noEqPhases(b.dataset.t),b.dataset.t);}
   else if(a==='duo'){openCustom(duoPhases(b.dataset.l),'duo');}
   else if(a==='dbike'){openCustom(phases(b.dataset.t),b.dataset.t,{duoTurn:true});speak(NM(((S.turn&&S.turn[dkey(view.day)])||0)===0?bikeFirst(weekNo()):1-bikeFirst(weekNo()))+' na bike.');}
   else if(a==='dreset'){S.turn=S.turn||{};S.turn[dkey(view.day)]=0;save();render();}
